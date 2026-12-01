@@ -70,3 +70,30 @@ dialog.addEventListener("close", () => {
   zoom?.cancel();
   preview?.focus({ preventScroll: true });
 });
+
+const chapterLinks = [...document.querySelectorAll(".chapter-rail a")];
+const chapterSections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
+
+function highlightChapter() {
+  const readingLine = window.innerHeight * 0.38;
+  let active = chapterSections[0];
+  for (const section of chapterSections) {
+    if (section.getBoundingClientRect().top <= readingLine) active = section;
+  }
+  for (const link of chapterLinks) {
+    if (link.hash === `#${active.id}`) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+let chapterFrame = 0;
+function scheduleChapterHighlight() {
+  if (chapterFrame) return;
+  chapterFrame = requestAnimationFrame(() => {
+    chapterFrame = 0;
+    highlightChapter();
+  });
+}
+window.addEventListener("scroll", scheduleChapterHighlight, { passive: true });
+window.addEventListener("resize", scheduleChapterHighlight);
+highlightChapter();

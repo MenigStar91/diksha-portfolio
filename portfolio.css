@@ -105,3 +105,16 @@ footer span { margin-right: auto; }
   background: transparent; color: var(--ink); cursor: pointer; font: inherit;
   padding: .42rem .65rem; border: 1px solid var(--line); border-radius: .4rem;
 }
+.journey { display: grid; grid-template-columns: minmax(8.5rem, .52fr) minmax(0, 3fr); gap: clamp(1rem, 4vw, 3.5rem); }
+.chapter-rail { padding-block: 1.65rem; border-top: 1px solid var(--line); }
+.chapter-rail nav { position: sticky; top: 1.5rem; display: grid; gap: .1rem; align-items: stretch; border-left: 1px solid var(--line); }
+.chapter-rail a { display: block; position: relative; margin-left: -1px; padding: .55rem .7rem .55rem 1rem; border-left: 2px solid transparent; color: var(--muted); }
+.chapter-rail a[aria-current="location"] { border-left-color: var(--accent); color: var(--accent); font-weight: 750; background: #e8edfa; }
+.chapters section { scroll-margin-top: 1rem; }
+@media (max-width: 720px) {
+  .journey { display: block; }
+  .chapter-rail { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-rail a { transition: background .2s ease, border-color .2s ease, color .2s ease; }
+}

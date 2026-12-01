@@ -111,6 +111,15 @@ page = f'''<!doctype html>
 <div class="actions"><a class="primary" href="#work">View experience</a>
 <a href="{e(links["github"])}">GitHub ↗</a></div>
 </section>
+<div class="journey">
+<aside class="chapter-rail">
+<nav aria-label="Portfolio chapters">
+<a href="#work">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+</nav>
+</aside>
+<div class="chapters">
 <section id="work"><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
 <section id="projects" aria-labelledby="projects-title">
 <div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
@@ -121,6 +130,8 @@ page = f'''<!doctype html>
 </section>
 <section id="education"><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
 <p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
+</div>
+</div>
 </main>
 <dialog class="project-dialog" aria-labelledby="project-dialog-title">
 <form method="dialog"><button class="dialog-close" autofocus aria-label="Close project">Close ×</button></form>
