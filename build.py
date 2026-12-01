@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from html import escape
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -83,14 +84,19 @@ rows = "".join(map(project_row, projects))
 experience = "".join(map(work_entry, profile["experience"]))
 name = e(identity["name"])
 first_name, _, last_name = identity["name"].partition(" ")
+def versioned_asset(filename):
+    checksum = sha256((ROOT / filename).read_bytes()).hexdigest()[:12]
+    return f"{filename}?v={checksum}"
+
+
 page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{e(profile["summary"])}">
 <title>{name} | Software Engineer</title>
-<link rel="stylesheet" href="portfolio.css">
-<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="{versioned_asset("portfolio.css")}">
+<script src="{versioned_asset("portfolio.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
