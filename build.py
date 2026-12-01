@@ -101,42 +101,41 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><a class="brand" href="#world">{name}</a><nav aria-label="Portfolio">
-<a href="#projects">Projects</a><a href="#work">Experience</a><a href="{e(links["linkedin"])}">Contact ↗</a>
+<a href="#education">Education</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="{e(links["linkedin"])}">Contact ↗</a>
 </nav></header>
 <main id="main">
 <section class="hero" id="world" aria-labelledby="name">
 <div class="hero-copy"><p class="stack">Software engineer · IIT Jodhpur</p>
 <h1 id="name">{e(first_name)} {e(last_name)}</h1>
 <p class="lead">Backend systems, distributed financial platforms, and AI engineering.</p></div>
-<div class="viewport" aria-label="Portfolio world map">
+<div class="viewport" aria-label="Portfolio navigation map">
 <div class="map-world">
-<div class="water" aria-hidden="true"></div>
-<div class="island" aria-hidden="true"></div>
-<div class="road road-a" aria-hidden="true"></div><div class="road road-b" aria-hidden="true"></div>
-<div class="pinewoods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="rocks" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="contours" aria-hidden="true"></div>
+<div class="route route-one" aria-hidden="true"></div>
+<div class="route route-two" aria-hidden="true"></div>
+<a class="landmark campus" href="#education" data-scene="education">
+<span class="station" aria-hidden="true"></span><strong>Education</strong><small>IIT Jodhpur</small>
+</a>
 <a class="landmark observatory" href="#projects" data-scene="projects">
-<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Projects</strong><small>{len(projects)} to explore</small>
+<span class="station" aria-hidden="true"></span><strong>Projects</strong><small>{len(projects)} to explore</small>
 </a>
 <a class="landmark workshop" href="#work" data-scene="work">
-<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Experience</strong>
-</a>
-<a class="landmark campus" href="#education" data-scene="education">
-<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Education</strong>
+<span class="station" aria-hidden="true"></span><strong>Experience</strong><small>Engineering roles</small>
 </a>
 </div>
 </div>
 </section>
+<section id="education"><a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
+<p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
 <section id="projects" aria-labelledby="projects-title">
-<a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
+<a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
 <div class="features">{featured}</div>
 <div id="filters" class="filters" role="group" aria-label="Filter projects" hidden>
 <button type="button" data-filter="all" aria-pressed="true">All <span>{len(projects)}</span></button>{filters}</div>
 <div class="project-index">{rows}</div>
 </section>
-<section id="work"><a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
-<section id="education"><a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
-<p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
+<section id="work"><a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
+
 </main>
 <footer><span>{name}</span><a href="{e(links["linkedin"])}">LinkedIn ↗</a><a href="{e(links["github"])}">GitHub ↗</a></footer>
 </body></html>

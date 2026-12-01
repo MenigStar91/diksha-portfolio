@@ -100,64 +100,40 @@ footer span { margin-right: auto; }
 h1 { font-size: clamp(2.65rem, 8vw, 6rem); letter-spacing: -.07em; line-height: .94; margin: .18em 0 0; }
 .hero-copy .lead { justify-self: end; padding-bottom: .18rem; }
 .viewport {
-  position: relative; height: clamp(24rem, 52vw, 34rem); overflow: hidden;
-  border-radius: 1.25rem; border: 1px solid #4c776a; background: #6fb6ab; isolation: isolate;
+  position: relative; height: clamp(22rem, 43vw, 32rem); overflow: hidden;
+  border-radius: .8rem; border: 1px solid #8ea9a0; background: #dbe9df; isolation: isolate;
 }
 .map-world {
   position: absolute; inset: 0; isolation: isolate;
   transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
 }
-.water {
-  position: absolute; inset: 0; background:
-    repeating-radial-gradient(ellipse at 45% 65%, transparent 0 11px, #e7ffdc52 12px 13px, transparent 14px 25px),
-    linear-gradient(145deg, #c8edb9, #6eb5aa 47%, #5595a2);
+.contours {
+  position: absolute; inset: -12%; overflow: hidden;
+  background:
+    repeating-radial-gradient(ellipse at 82% 90%, transparent 0 19px, #49695f38 20px 21px, transparent 22px 37px),
+    repeating-radial-gradient(ellipse at 17% 19%, transparent 0 27px, #49695f30 28px 29px, transparent 30px 46px),
+    radial-gradient(ellipse at 38% 48%, #fff8de, transparent 55%),
+    linear-gradient(128deg, #c2d5c8, #e7eee0 48%, #a7c5b7);
+  transform: rotate(-10deg);
 }
-.island {
-  position: absolute; inset: 8% 8% 10%; border-radius: 44% 48% 40% 48% / 50% 42% 55% 48%;
-  background: radial-gradient(ellipse at 68% 26%, #b7ca87 4%, transparent 33%),
-    radial-gradient(ellipse at 31% 52%, #c6d890 12%, transparent 46%),
-    repeating-linear-gradient(138deg, #93b779 0 3px, #a1bf81 4px 8px);
-  border: clamp(5px, 1vw, 12px) solid #d7d79d;
-  box-shadow: 0 13px 0 #517f60, 0 21px 0 #4a79796a, 0 26px 20px #3563606e;
-  transform: rotate(-7deg);
-}
-.road { position: absolute; height: 21%; width: 38%; border-top: 6px solid #e2d09b; border-radius: 55%; }
-.road-a { left: 22%; top: 46%; transform: rotate(-22deg); }
-.road-b { left: 41%; top: 57%; transform: rotate(-128deg); }
+.route { position: absolute; height: 28%; width: 44%; border-top: 1px dashed #344e46; border-radius: 50%; }
+.route-one { left: 23%; top: 39%; transform: rotate(13deg); }
+.route-two { left: 45%; top: 52%; transform: rotate(-23deg); }
 .landmark {
-  position: absolute; z-index: 2; text-align: center; display: grid; justify-items: center; align-content: end;
-  text-decoration: none; transform: translate(-50%, -52%);
+  position: absolute; z-index: 2; display: grid; grid-template-columns: auto 1fr;
+  align-items: center; column-gap: .55rem; padding: .62rem .8rem;
+  text-decoration: none; transform: translate(-50%, -50%); background: #f6f7ec;
+  border: 1px solid #55736a; border-radius: .45rem; box-shadow: 0 5px 18px #29483b25;
+  white-space: nowrap;
 }
-.landmark strong {
-  background: #f9f1d8; padding: .28rem .6rem; border: 1px solid #26483a; border-radius: .45rem;
-  box-shadow: 0 3px #26483a; font-size: clamp(.78rem, 2.2vw, 1rem); color: #172e2a; white-space: nowrap;
-}
-.landmark small {
-  margin-top: .35rem; color: #193328; background: #f8efd8; border-radius: .25rem; padding: .1rem .3rem;
-  font-family: ui-monospace, monospace; font-size: .66rem; white-space: nowrap;
-}
-.landmark:hover strong, .landmark:focus-visible strong { background: #ffe389; }
-.observatory { left: 32%; top: 47%; }
-.workshop { left: 72%; top: 38%; }
-.campus { left: 63%; top: 73%; }
-.structure { position: relative; display: block; width: clamp(3.6rem, 9vw, 7rem); height: clamp(3.75rem, 10vw, 7.1rem); }
-.structure i, .structure b { display: block; position: absolute; }
-.structure i { inset: 37% 12% 7%; background: linear-gradient(90deg, #ebd39a 70%, #a88e63 70%); border: 2px solid #423c31; box-shadow: 6px 6px #214b3940; }
-.structure b { inset: 15% 2% 50%; background: #b7654f; border: 2px solid #53392f; border-radius: 60% 60% 8% 8%; }
-.observatory .structure b { background: repeating-linear-gradient(110deg, #496681 0 10px, #587d9b 11px 19px); border-radius: 100% 100% 10% 10%; }
-.workshop .structure b { background: #a95c3e; border-radius: 0; transform: skewY(-10deg); }
-.campus .structure i { background: repeating-linear-gradient(90deg, #ebd39a 0 12%, #825f50 13% 20%, #ebd39a 21% 28%); }
-.pinewoods, .rocks { position: absolute; display: flex; align-items: end; }
-.pinewoods { top: 26%; left: 36%; }
-.pinewoods i {
-  --size: clamp(1rem, 4vw, 3rem); width: var(--size); height: calc(var(--size) * 1.7);
-  clip-path: polygon(50% 0, 83% 51%, 73% 51%, 99% 83%, 57% 83%, 57% 100%, 43% 100%, 43% 83%, 1% 83%, 26% 51%, 17% 51%);
-  background: linear-gradient(110deg, #326849 55%, #234f3a 55%);
-}
-.pinewoods i:nth-child(even) { transform: translateY(.7rem) scale(.75); }
-.rocks { left: 24%; top: 67%; gap: .1rem; }
-.rocks i { width: clamp(.8rem, 3vw, 2rem); height: clamp(.6rem, 2vw, 1.5rem); border-radius: 65% 60% 23% 20%; background: #80917a; box-shadow: inset -4px -3px #536c62; }
-.rocks i:nth-child(2) { transform: scale(1.4) translateY(5px); }
+.landmark strong { font-size: clamp(.83rem, 2.2vw, 1.05rem); color: #172e2a; }
+.landmark small { grid-column: 2; color: #38564c; font-size: .69rem; }
+.landmark:hover, .landmark:focus-visible { background: #fff6da; border-color: #344e46; }
+.station { grid-row: 1 / 3; width: .78rem; height: .78rem; border: 1px solid #315549; border-radius: 50%; background: #70a695; box-shadow: 0 0 0 3px #a5c7ae70; }
+.campus .station { background: #c68943; border-color: #805b36; box-shadow: 0 0 0 3px #e5ba7470; }
+.campus { left: 28%; top: 28%; }
+.observatory { left: 53%; top: 58%; }
+.workshop { left: 78%; top: 36%; }
 .map-back {
   display: inline-block; padding: .44rem .7rem; margin: 0 0 .65rem;
   border: 1px solid var(--line); border-radius: .45rem; font-size: .83rem;
@@ -172,14 +148,14 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); letter-spacing: -.07em; line-height: 
   .hero-copy { grid-template-columns: 1fr; }
   .hero-copy .lead { justify-self: start; margin-top: .65rem; }
   .viewport { height: 24rem; }
-  .workshop { left: 74%; }
+  .campus { left: 33%; top: 25%; }
+  .observatory { left: 61%; top: 49%; }
+  .workshop { left: 40%; top: 76%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .map-world { transition: transform .62s cubic-bezier(.65,0,.2,1); }
   .viewport.is-zooming .map-world { transform: scale(2.4); }
   .viewport.is-resetting .map-world { transition: none; }
-  .landmark .structure { transition: transform .2s ease; }
-  .landmark:hover .structure, .landmark:focus-visible .structure { transform: translateY(-.43rem); }
-  .water { animation: tide 5s ease-in-out 2 alternate; }
-  @keyframes tide { to { transform: scale(1.04) translateY(2px); } }
+  .landmark { transition: translate .2s ease, background .2s ease; }
+  .landmark:hover, .landmark:focus-visible { translate: 0 -.25rem; }
 }
