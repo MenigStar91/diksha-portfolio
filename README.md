@@ -9,5 +9,4 @@ GitHub Pages serves the root of the main branch with no build dependencies.
 The companion job-applier repository uses the same public JSON with separate,
 local application data.
 
-The homepage opens on an illustrated world map. Select a landmark to zoom into
-its section, and use World map to zoom back out.
+Featured project previews open a zooming detail panel. The full project list also supports direct links.

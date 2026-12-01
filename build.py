@@ -108,32 +108,24 @@ page = f'''<!doctype html>
 <div class="hero-copy"><p class="stack">Software Engineer · Backend &amp; Distributed Systems</p>
 <h1 id="name">{e(first_name)} {e(last_name)}</h1>
 <p class="lead">I build distributed financial systems and backend tools, and experiment with applied AI.</p></div>
-<div class="viewport" aria-label="Portfolio navigation map">
-<div class="map-world">
-<div class="drawing" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="landmark workshop" href="#work" data-scene="work">
-<span class="station" aria-hidden="true">↗</span><strong>Experience</strong><small>Arcesium · StarsArena · WBD</small>
-</a>
-<a class="landmark observatory" href="#projects" data-scene="projects">
-<span class="station" aria-hidden="true">↗</span><strong>Projects</strong><small>{len(projects)} projects</small>
-</a>
-<a class="landmark campus" href="#education" data-scene="education">
-<span class="station" aria-hidden="true">↗</span><strong>Education</strong><small>IIT Jodhpur</small>
-</a>
-</div>
-</div>
+<div class="actions"><a class="primary" href="#work">View experience</a>
+<a href="{e(links["github"])}">GitHub ↗</a></div>
 </section>
-<section id="work"><a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
+<section id="work"><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
 <section id="projects" aria-labelledby="projects-title">
-<a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
+<div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
 <div class="features">{featured}</div>
 <div id="filters" class="filters" role="group" aria-label="Filter projects" hidden>
 <button type="button" data-filter="all" aria-pressed="true">All <span>{len(projects)}</span></button>{filters}</div>
 <div class="project-index">{rows}</div>
 </section>
-<section id="education"><a class="map-back" href="#world">↖ Back to map</a><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
+<section id="education"><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
 <p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
 </main>
+<dialog class="project-dialog" aria-labelledby="project-dialog-title">
+<form method="dialog"><button class="dialog-close" autofocus aria-label="Close project">Close ×</button></form>
+<h2 id="project-dialog-title"></h2><div class="dialog-content"></div>
+</dialog>
 <footer><span>{name}</span><a href="{e(links["linkedin"])}">LinkedIn ↗</a><a href="{e(links["github"])}">GitHub ↗</a></footer>
 </body></html>
 '''

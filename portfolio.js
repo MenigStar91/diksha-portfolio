@@ -37,75 +37,36 @@ function openLinkedProject() {
 }
 
 window.addEventListener("hashchange", openLinkedProject);
-document.querySelectorAll("[data-feature-link]").forEach((link) => {
-  link.addEventListener("click", () => {
-    const project = document.getElementById(link.hash.slice(1));
-    if (!project) return;
-    if (project.hidden) filterProjects("all");
-    project.open = true;
-    project.querySelector("summary").focus({ preventScroll: true });
-  });
-});
 if (window.location.hash) openLinkedProject();
 
-const viewport = document.querySelector(".viewport");
-const landmarks = [...document.querySelectorAll("[data-scene]")];
-let cameraTimer;
+const dialog = document.querySelector(".project-dialog");
+let preview;
+let zoom;
 
-function enterScene(landmark) {
-  const position = viewport.getBoundingClientRect();
-  const target = landmark.getBoundingClientRect();
-  const x = 100 * (target.left + target.width / 2 - position.left) / position.width;
-  const y = 100 * (target.top + target.height / 2 - position.top) / position.height;
-  viewport.style.setProperty("--focus-x", `${x}%`);
-  viewport.style.setProperty("--focus-y", `${y}%`);
-  viewport.classList.add("is-zooming");
-
-  cameraTimer = window.setTimeout(() => {
-    const destination = document.getElementById(landmark.dataset.scene);
-    history.pushState(null, "", landmark.hash);
-    destination.scrollIntoView({ behavior: "instant" });
-    const heading = destination.querySelector("h2");
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    viewport.classList.add("is-resetting");
-    viewport.classList.remove("is-zooming");
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-      viewport.classList.remove("is-resetting");
-    }));
-    cameraTimer = undefined;
-  }, 625);
-}
-
-for (const landmark of landmarks) {
-  landmark.addEventListener("click", (event) => {
-    if (!motion.matches || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (cameraTimer === undefined) enterScene(landmark);
-  });
-}
-window.addEventListener("hashchange", () => {
-  if (cameraTimer === undefined) return;
-  window.clearTimeout(cameraTimer);
-  viewport.classList.remove("is-zooming");
-  cameraTimer = undefined;
-});
-
-document.querySelectorAll(".map-back").forEach((link) => {
+for (const link of document.querySelectorAll("[data-feature-link]")) {
   link.addEventListener("click", (event) => {
-    if (!motion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const project = document.getElementById(link.hash.slice(1));
+    if (!project) return;
     event.preventDefault();
-    const heading = document.querySelector("#name");
-    const world = document.querySelector("#world");
-    const map = viewport.querySelector(".map-world");
-    history.pushState(null, "", link.hash);
-    world.scrollIntoView({ behavior: "instant" });
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    if (map.animate) {
-      map.animate([{ transform: "scale(2.4)" }, { transform: "scale(1)" }], {
-        duration: 550, easing: "cubic-bezier(.2,.7,.25,1)",
-      });
-    }
+    preview = link;
+    const origin = link.getBoundingClientRect();
+    dialog.querySelector("h2").textContent = project.querySelector(".project-title").textContent;
+    dialog.querySelector(".dialog-content").replaceChildren(project.querySelector(".project-details").cloneNode(true));
+    dialog.showModal();
+    if (!motion.matches || !dialog.animate) return;
+    const destination = dialog.getBoundingClientRect();
+    const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
+    const y = origin.top + origin.height / 2 - destination.top - destination.height / 2;
+    const scale = Math.min(origin.width / destination.width, origin.height / destination.height, 0.95);
+    zoom = dialog.animate(
+      [{ transform: `translate(${x}px,${y}px) scale(${scale})`, opacity: 0.55 },
+       { transform: "none", opacity: 1 }],
+      { duration: 340, easing: "cubic-bezier(.2,.75,.25,1)" },
+    );
   });
+}
+dialog.addEventListener("close", () => {
+  zoom?.cancel();
+  preview?.focus({ preventScroll: true });
 });
