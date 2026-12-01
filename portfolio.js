@@ -74,7 +74,13 @@ dialog.addEventListener("close", () => {
 const chapterLinks = [...document.querySelectorAll(".chapter-rail a")];
 const chapterSections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
 
+const hero = document.querySelector(".hero");
 function highlightChapter() {
+  if (motion.matches) {
+    const { top, height } = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -top / height));
+    hero.style.setProperty("--scene-progress", progress);
+  }
   const readingLine = window.innerHeight * 0.38;
   let active = chapterSections[0];
   for (const section of chapterSections) {

@@ -105,10 +105,11 @@ page = f'''<!doctype html>
 </nav></header>
 <main id="main">
 <section class="hero" id="world" aria-labelledby="name">
+<div class="hero-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="hero-copy"><p class="stack">Software Engineer · Backend &amp; Distributed Systems</p>
 <h1 id="name">{e(first_name)} {e(last_name)}</h1>
 <p class="lead">I build distributed financial systems and backend tools, and experiment with applied AI.</p></div>
-<div class="actions"><a class="primary" href="#work">View experience</a>
+<div class="actions"><a class="primary" href="#work">View experience <span aria-hidden="true">↓</span></a>
 <a href="{e(links["github"])}">GitHub ↗</a></div>
 </section>
 <div class="journey">
