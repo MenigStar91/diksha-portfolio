@@ -1,15 +1,10 @@
 # Diksha Jena portfolio
 
-Personal portfolio and canonical public profile. Serve this directory with
-`python -m http.server 8000` for a local preview. The site can be hosted from
-the root of the main branch on GitHub Pages.
+The static portfolio is generated from the public profile in `data/profile.json`.
+After updating the profile, run `python build.py` and commit the generated
+`index.html` together with the profile changes. Preview locally with
+`python -m http.server 8000`, then open http://localhost:8000.
 
-`data/profile.json` holds the versioned public profile. It combines the
-November 2026 resume and selected content from the original portfolio.
-The companion private job-applier repository copies this file locally for
-its FastAPI service.
-
-The current site is the original layout. The planned redesign will read the
-JSON at build time and feature professional experience, IIT Jodhpur, FiFi
-and Trajectory Monitoring. It will use Astro and native View Transitions
-with reduced-motion support.
+GitHub Pages can serve the root of the main branch with no build dependencies.
+The companion job-applier repository uses the same public JSON with separate,
+local application data.
