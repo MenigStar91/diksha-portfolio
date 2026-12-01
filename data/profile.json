@@ -115,7 +115,12 @@
       "minor": "Management",
       "location": "Jodhpur, India",
       "startYear": 2020,
-      "endYear": 2024
+      "endYear": 2024,
+      "coursework": [
+        "Foundations of Finance",
+        "Financial Accounting and Reporting",
+        "Management"
+      ]
     }
   ],
   "projects": [

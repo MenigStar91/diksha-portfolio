@@ -70,6 +70,19 @@ def work_entry(job):
     <ul>{list_items(job["highlights"])}</ul></article>'''
 
 
+def archive_entry(entry, *, dated=False):
+    title = f'<h4>{e(entry["title"].rstrip(" :"))}</h4>' if entry.get("title") else ""
+    details = entry["details"]
+    date = f'<p class="dates">{e(details[0])}</p>' if dated else ""
+    items = details[1:] if dated else details
+    return f'<article class="archive-entry">{title}{date}<ul>{list_items(items)}</ul></article>'
+
+
+def archive_group(label, entries, *, dated=False):
+    content = "".join(archive_entry(entry, dated=dated) for entry in entries)
+    return f'<details class="archive-group"><summary>{e(label)}</summary><div>{content}</div></details>'
+
+
 identity = profile["identity"]
 education = profile["education"][0]
 links = identity["links"]
@@ -82,6 +95,11 @@ filters = "".join(
 featured = "".join(featured_project(p) for p in projects if p["id"] in FEATURES)
 rows = "".join(map(project_row, projects))
 experience = "".join(map(work_entry, profile["experience"]))
+archive = profile["archive"]
+early_experience = archive_group("Earlier internships & open source", archive["Experience"], dated=True)
+leadership = archive_group("Campus leadership & activities", archive["Position of Responsibilities"])
+school = archive_group("Earlier education", archive["Education"], dated=True)
+coursework = list_items(education["coursework"])
 name = e(identity["name"])
 first_name, _, last_name = identity["name"].partition(" ")
 def versioned_asset(filename):
@@ -121,7 +139,7 @@ page = f'''<!doctype html>
 </nav>
 </aside>
 <div class="chapters">
-<section id="work"><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
+<section id="work"><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div>{early_experience}</section>
 <section id="projects" aria-labelledby="projects-title">
 <div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
 <div class="features">{featured}</div>
@@ -130,7 +148,10 @@ page = f'''<!doctype html>
 <div class="project-index">{rows}</div>
 </section>
 <section id="education"><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
-<p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
+<p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p>
+<p>Minor in {e(education["minor"])}</p>
+<h3 class="coursework-title">Selected coursework</h3><ul>{coursework}</ul>
+{leadership}{school}</section>
 </div>
 </div>
 </main>
