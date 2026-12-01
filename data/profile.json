@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "name": "Diksha Jena",
+    "headline": "Software Engineer | Backend Systems | Distributed Architecture | AI Engineering",
+    "links": {
+      "linkedin": "https://linkedin.com/in/diksha-jena",
+      "github": "https://github.com/MenigStar91",
+      "portfolio": "https://menigstar91.github.io",
+      "codechef": "https://www.codechef.com/users/menig_star91",
+      "codeforces": "https://codeforces.com/profile/menig_star91",
+      "googleCloudSkillsBoost": "https://www.cloudskillsboost.google/public_profiles/2764be84-726f-4f05-9443-984505de5b6c"
+    }
+  },
+  "summary": "Software Engineer with 2.5+ years of experience developing backend services and distributed financial platforms at Arcesium. Experienced in Java, Python, SQL, microservices, distributed systems, production debugging, and performance optimization. Delivered measurable improvements in database performance, transaction consistency, and Kubernetes workload startup. Also builds AI-powered applications using LLM integration, structured query execution, conversational workflows, and evaluation of multi-step AI agents.",
+  "skills": {
+    "Programming Languages": [
+      "Java",
+      "Python",
+      "C++",
+      "SQL",
+      "JavaScript",
+      "React",
+      "TypeScript"
+    ],
+    "Backend Development": [
+      "Spring Boot",
+      "FastAPI",
+      "Node.js",
+      "REST APIs",
+      "gRPC",
+      "Protocol Buffers",
+      "Microservices",
+      "API Design"
+    ],
+    "Distributed Systems": [
+      "Concurrency",
+      "Fault Tolerance",
+      "Transaction Processing",
+      "Parallel Execution",
+      "Data Consistency",
+      "Production Debugging",
+      "Performance Optimization"
+    ],
+    "Databases and Data Engineering": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Elasticsearch",
+      "SQL Optimization",
+      "Query Execution Plans",
+      "Data Reconciliation",
+      "Analytical Queries"
+    ],
+    "AI Engineering": [
+      "LLM Integration",
+      "Structured Query Planning",
+      "Agent Workflows",
+      "Multi-turn Context Management",
+      "Evaluation",
+      "Guardrails"
+    ],
+    "Cloud and Infrastructure": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Linux",
+      "Git",
+      "CI/CD"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Arcesium",
+      "title": "Software Engineer",
+      "location": "Gurgaon, India",
+      "start": "2024-07",
+      "end": "2026-08",
+      "highlights": [
+        "Developed Java backend services for Trinity (Financial Analytics) and Valuation (Pricing and Risk), contributing to distributed investment accounting workflows handling hundreds of books and tens of thousands of financial instruments, with platform-level parallel processing capacity of up to 4,000 books.",
+        "Diagnosed high-severity production issues across distributed microservices involving gRPC, Protocol Buffers, execution-order races, stale-data propagation, and floating-point precision; developed reusable debugging tools to streamline investigation and root-cause analysis.",
+        "Designed and implemented latest-state retrieval and transaction reconciliation logic, eliminating stale-data inconsistencies across Local, PEQ, and Production valuation environments and improving consistency of downstream valuation workflows.",
+        "Led migration from a shared datelib sidecar architecture to datelib-core, eliminating startup I/O contention and reducing per-pod resource overhead; improved Kubernetes job startup from minutes to seconds.",
+        "Optimized SQL execution plans, indexing, and aggregation strategies for data-intensive workflows, achieving up to 800x query speedups and reducing database CPU utilization by 4–6%."
+      ]
+    },
+    {
+      "company": "StarsArena",
+      "title": "Software Development Engineer",
+      "location": "Remote",
+      "start": "2024-01",
+      "end": "2024-07",
+      "highlights": [
+        "Developed backend APIs and scheduled processing workflows for blockchain reward distribution, trading analytics, and user engagement using Node.js, TypeScript, and PostgreSQL, supporting recurring data-processing and application workflows.",
+        "Built React and TypeScript features integrated with asynchronous backend services; optimized SQL queries and analytics workflows to improve dashboard responsiveness and streamline notification processing."
+      ]
+    },
+    {
+      "company": "Warner Bros. Discovery",
+      "title": "Software Engineering Intern",
+      "location": "Bengaluru, India",
+      "start": "2023-05",
+      "end": "2023-07",
+      "highlights": [
+        "Profiled web video playback using Chrome DevTools to identify memory leaks and performance bottlenecks; collaborated with the Player Engineering team on React lifecycle and resource management improvements."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Indian Institute of Technology (IIT) Jodhpur",
+      "degree": "B.Tech.",
+      "field": "Computer Science and Engineering",
+      "minor": "Management",
+      "location": "Jodhpur, India",
+      "startYear": 2020,
+      "endYear": 2024
+    }
+  ],
+  "projects": [
+    {
+      "id": "fifi",
+      "title": "FiFi – Financial Findings",
+      "url": "https://github.com/MenigStar91/tbx-ai-assistant",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "MySQL",
+        "LLMs"
+      ],
+      "highlights": [
+        "Built an AI-powered financial analytics assistant that converts natural-language questions into structured query plans and executes deterministic, parameterized SQL queries against financial data.",
+        "Implemented schema-aware query validation, multi-turn conversational context, and ambiguity resolution to support reliable follow-up queries; incorporated database safeguards including read-only access, account masking, and query-cost controls."
+      ],
+      "featured": true
+    },
+    {
+      "id": "trajectory-monitoring",
+      "title": "Trajectory Monitoring",
+      "url": "https://github.com/MenigStar91/trajectory-monitoring",
+      "technologies": [
+        "Python",
+        "LLM Agents",
+        "Agent Evaluation",
+        "Pytest"
+      ],
+      "highlights": [
+        "Developed a modular framework for evaluating adversarial behaviour across multi-step LLM agent trajectories, supporting configurable monitoring strategies, attack scenarios, environments, and execution policies.",
+        "Implemented trajectory-level suspicion scoring, threshold-based detection, and experiment evaluation using precision, recall, and false-positive metrics."
+      ],
+      "featured": true
+    },
+    {
+      "id": "archive-01",
+      "title": "Designing Algorithms for deciphering dependencies between stocks",
+      "category": "finance",
+      "urls": [
+        "https://github.com/spynegroup/DikshaAnirudhNifty"
+      ],
+      "highlights": [
+        "B.tech project 2023",
+        "Used : Python (jupyter nb), Bnlearn",
+        "Worked on finding the relationship between stocks and time (Bayesian Models) and developing the model for generating the future binary output of weather the stock should be buyed/selled (2-D matrix)."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-02",
+      "title": "CCRO implementation",
+      "category": "blockchain",
+      "urls": [
+        "https://github.com/MenigStar91/CCRO---blockchain-project",
+        "https://dl.acm.org/doi/10.1145/3559795.3559810"
+      ],
+      "highlights": [
+        "Blockchain course project",
+        "Used : Python",
+        "Research paper implementation : click here",
+        "Modified layes of PBFT : Comunication Consensus mechanism for resource optimization where the concensus flow is changed for efficient communication. Addition of netword security over communication."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-03",
+      "title": "FSM converter website",
+      "category": "development",
+      "urls": [
+        "https://github.com/MenigStar91/FSM"
+      ],
+      "highlights": [
+        "Design Credit 2022",
+        "Used : Django, C, Verilog",
+        "Generation of Finite State Machine Model of hardwares (.v files) conversion is done from C file. Website is created for the automation of it, that can handle and return user inputs."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-04",
+      "title": "Krishimitra",
+      "category": "machine learning",
+      "urls": [
+        "https://github.com/MenigStar91/Krishimitra"
+      ],
+      "highlights": [
+        "Inter IIT (March 2022)",
+        "Used : Python (jupyter nb), Streamlit, Joblib",
+        "Implemented End to End IoT based solution for precision farming. Developed statistical models for prediction of crop states. Deployed a multilingual web app for farmers to track the real time state of their farms."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-05",
+      "title": "Investment Portfolio",
+      "category": "finance",
+      "urls": [],
+      "highlights": [
+        "Foundation of Finance Course project",
+        "Look into the investment options for people at various age groups. Design an optimal allocation strategy while maximizing profit and minimizing risk."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-06",
+      "title": "Capital Mix analysis",
+      "category": "finance",
+      "urls": [],
+      "highlights": [
+        "Foundation of Finance Course project",
+        "Overview the financial record of the company and report on its current structure and possible future policies."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-07",
+      "title": "Machine Learning Model",
+      "category": "machine learning",
+      "urls": [
+        "https://github.com/MenigStar91/Machine-Learning"
+      ],
+      "highlights": [
+        "PRML course",
+        "Used : Python (jupyter nb)",
+        "Scratch implementation of ML models : PCA, NN, Naive Bayes, LDA, Kmeans, k-fold, ICA, decision tree, bayers classifier, bagging."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-08",
+      "title": "Data Structures",
+      "category": "database",
+      "urls": [
+        "https://github.com/MenigStar91/DSA"
+      ],
+      "highlights": [
+        "DSA course",
+        "Used : C++ bits/stdc++.h",
+        "DSA structures along with some common functions implementation. Queue, Linked List (single/double), Btree."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-09",
+      "title": "Document Convertor",
+      "category": "development",
+      "urls": [
+        "https://github.com/MenigStar91/OCRWeb"
+      ],
+      "highlights": [
+        "Software Engineering Course Project",
+        "Used : Django, JQuery, Pytesseract",
+        "Website to take in a file (word / doc / image) and return in the demanded format. For images, seperate case of OCR is integrated."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-10",
+      "title": "Web OCR",
+      "category": "development",
+      "urls": [
+        "https://github.com/MenigStar91/OCR_Application"
+      ],
+      "highlights": [
+        "HMI course project",
+        "Used : Flutter, Dart, Google cloud, firebase.",
+        "Application to extract text from image and return in other formats (doc, pdf, audio books). Similar to that of cam scanner / adobe with the feature of providing the text also."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-11",
+      "title": "Lexical Analyser",
+      "category": "development",
+      "urls": [
+        "https://github.com/MenigStar91/Lexical-Analyser"
+      ],
+      "highlights": [
+        "PPL course project",
+        "Used : C++",
+        "Code for finite state machine that parses a (.in) file with predefined syntax and generates the parset tree for the same."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-12",
+      "title": "Shared Database System",
+      "category": "development",
+      "urls": [
+        "https://github.com/spynegroup/DikshaAnirudhNifty"
+      ],
+      "highlights": [
+        "Operating Systems course project",
+        "Used : Python, os, threads, time",
+        "Similar to that of hosting servers, to provide threading restricted access along with limited storage utilization."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-13",
+      "title": "360 degree Visual Attention Modelling",
+      "category": "machine learning",
+      "urls": [
+        "https://github.com/MenigStar91/360-degree-visual-attention-modelling"
+      ],
+      "highlights": [
+        "Design Credit : 2021",
+        "Used : Python",
+        "Optimization of current 3D image storing techniques."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-14",
+      "title": "Cardi 3",
+      "category": "development",
+      "urls": [
+        "https://create.arduino.cc/editor/menigstar91/397de638-2ba6-40dd-89eb-1f27b0f79e5e"
+      ],
+      "highlights": [
+        "Engineering Design",
+        "Used : Beetle, Aduino",
+        "Prototype of a device similar to a watch that helps us detect the pulse of the user and in case of any abnormal behaviour, the user can directly send a message to the emergency helpline number."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-15",
+      "title": "Drone OWl",
+      "category": "development",
+      "urls": [],
+      "highlights": [
+        "Bio Project",
+        "Planning of a Drone inspired from OWL's flying pattern and adaptation for silent flying that can be used for survilience."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-16",
+      "title": "Signal Denoising and Deblurring",
+      "category": "Machine learning",
+      "urls": [
+        "https://github.com/MenigStar91/Signal-Denoising-Deblurring"
+      ],
+      "highlights": [
+        "SNS project",
+        "Used : Python",
+        "Implementation of convolution network that transforms and removes noise from the given signal. Usage of fourier and inverse fourier transform to analyse how the difference in the ordering of Denoising and Debluring effects the final graph obtained."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-17",
+      "title": "Automation of ER diagram",
+      "category": "database",
+      "urls": [],
+      "highlights": [
+        "DBMS course project",
+        "Used : Json, Python",
+        "Generate the ER diagram of an existing database. Read the dependenciey, finalize the relation and generate diagram."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-18",
+      "title": "Distributed Web Crawler",
+      "category": "database",
+      "urls": [],
+      "highlights": [
+        "DDBMS course project",
+        "Used : Python, web scrapping, json",
+        "Search engine optimization to n levels. Disturbed structure and web scrapping."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-19",
+      "title": "Semi Join SDA-1 algorithm implementation",
+      "category": "database",
+      "urls": [],
+      "highlights": [
+        "DDBMS course project",
+        "Used : MySql, Python (connector)",
+        "Query optimization for distributed databases using SBA (semi join approach) and SDD1 algorithm."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-20",
+      "title": "Calculator",
+      "category": "development",
+      "urls": [],
+      "highlights": [
+        "Android App",
+        "Used : Java, Android Studios",
+        "Basic Calculator that takes in an expression, parses it and solves to return result. All mathematical expressions solvable. Delete and reset for the expression along with history feature."
+      ],
+      "featured": false
+    },
+    {
+      "id": "archive-21",
+      "title": "Sunbase Dataset",
+      "category": "development",
+      "urls": [
+        "https://github.com/MenigStar91/SunbaseData"
+      ],
+      "highlights": [
+        "Self",
+        "Used : JS, node",
+        "Api calling and integration of sunbase database with frontend."
+      ],
+      "featured": false
+    }
+  ],
+  "openSource": [
+    {
+      "project": "DikshaAnirudhNifty",
+      "activity": "Pull request contributions",
+      "url": "https://github.com/spynegroup/DikshaAnirudhNifty"
+    },
+    {
+      "project": "bnlearn",
+      "activity": "Issues and discussions",
+      "url": "https://github.com/erdogant/bnlearn"
+    }
+  ],
+  "archive": {
+    "Education": [
+      {
+        "title": "Class XII",
+        "details": [
+          "2018 — 2020",
+          "Percentage : 95% Army Public School, Dhaula Kuan"
+        ]
+      },
+      {
+        "title": "Class X",
+        "details": [
+          "2008 — 2018",
+          "Percentage : 92.3% Army Public School, Dhaula Kuan"
+        ]
+      }
+    ],
+    "Experience": [
+      {
+        "title": "Full Stack Developer (intern) : Makersmuse",
+        "details": [
+          "May 2022 - Aug 2022",
+          "Involved in the entire application lifecycle Responsible for the plan and workflow of the product Continuous Development and Hosting of the website Technology used : React, Express, TS, mongodb, wordpress"
+        ]
+      },
+      {
+        "title": "Kavi Voice Assistant : Girlscript summer of Code",
+        "details": [
+          "March 2022 - May 2022",
+          "Worked on sentiment analysis, tokenization, api integrations Also changed the modularity of the code (oops) Techstack : speech_to_text | ML tokenizers"
+        ]
+      },
+      {
+        "title": "Recurdyn Internship",
+        "details": [
+          "Jan 2022 - Feb 2022",
+          "Use of software like Matlab and Recurdyn software Problem solving of multibody dynamics"
+        ]
+      },
+      {
+        "title": "Finshot Bot : Winter of code",
+        "details": [
+          "Jan 2021 - March 2021",
+          "Discord Bot to send updates of Finshots website Connected to twitter api , open source (group) Libraries used : beautiful_soup, cronjob"
+        ]
+      }
+    ],
+    "Position of Responsibilities": [
+      {
+        "title": "Society of Alumni Affairs :",
+        "details": [
+          "Events Head",
+          "July 2022 - July 2023",
+          "Events Coodinator",
+          "April 2022 - June 2022",
+          "Core Member",
+          "Dec 2021 - March 2022"
+        ]
+      },
+      {
+        "title": "Google Developer Student Club, IIT Jodhpur",
+        "details": [
+          "Web Developer Team Lead",
+          "June 2022 - May 2023"
+        ]
+      },
+      {
+        "title": "Youth Conclave",
+        "details": [
+          "Public Relations, lead",
+          "August 2022 - September 2022"
+        ]
+      },
+      {
+        "title": "Varchas IIT Jodhpur",
+        "details": [
+          "Assistant Head, Events management team",
+          "February 2022 - April 2022"
+        ]
+      },
+      {
+        "title": null,
+        "details": [
+          "Member of Programming Club, Literature Club, Devlup"
+        ]
+      }
+    ]
+  }
+}
