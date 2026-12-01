@@ -94,29 +94,42 @@ page = f'''<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="brand" href="#main">{name}</a><nav aria-label="Portfolio">
+<header class="nav"><a class="brand" href="#world">{name}</a><nav aria-label="Portfolio">
 <a href="#projects">Projects</a><a href="#work">Experience</a><a href="{e(links["linkedin"])}">Contact ↗</a>
 </nav></header>
 <main id="main">
-<section class="hero" aria-labelledby="name">
-<div class="hero-copy"><p class="stack">Software engineer · IIT Jodhpur</p><h1 id="name">{e(first_name)}<br>{e(last_name)}<span aria-hidden="true">.</span></h1>
-<p class="lead">Backend systems, distributed financial platforms, and AI engineering.</p>
-<div class="actions"><a class="primary" href="#projects">Explore {len(projects)} projects <span aria-hidden="true">↘</span></a><a href="{e(links["github"])}">GitHub ↗</a></div></div>
-<aside class="hero-art" aria-label="Engineering highlights">
-<div class="orbit-field" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-<div class="metrics"><div><strong>4,000</strong><span>books in parallel at platform scale</span></div>
-<div><strong>800×</strong><span>maximum query speedup measured</span></div></div>
-</aside>
+<section class="hero" id="world" aria-labelledby="name">
+<div class="hero-copy"><p class="stack">Software engineer · IIT Jodhpur</p>
+<h1 id="name">{e(first_name)} {e(last_name)}</h1>
+<p class="lead">Backend systems, distributed financial platforms, and AI engineering.</p></div>
+<div class="viewport" aria-label="Portfolio world map">
+<div class="map-world">
+<div class="water" aria-hidden="true"></div>
+<div class="island" aria-hidden="true"></div>
+<div class="road road-a" aria-hidden="true"></div><div class="road road-b" aria-hidden="true"></div>
+<div class="pinewoods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="rocks" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="landmark observatory" href="#projects" data-scene="projects">
+<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Projects</strong><small>{len(projects)} to explore</small>
+</a>
+<a class="landmark workshop" href="#work" data-scene="work">
+<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Experience</strong>
+</a>
+<a class="landmark campus" href="#education" data-scene="education">
+<span class="structure" aria-hidden="true"><i></i><b></b></span><strong>Education</strong>
+</a>
+</div>
+</div>
 </section>
 <section id="projects" aria-labelledby="projects-title">
-<div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
+<a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2 id="projects-title">Projects</h2><p id="project-count" aria-live="polite">{len(projects)} projects</p></div>
 <div class="features">{featured}</div>
 <div id="filters" class="filters" role="group" aria-label="Filter projects" hidden>
 <button type="button" data-filter="all" aria-pressed="true">All <span>{len(projects)}</span></button>{filters}</div>
 <div class="project-index">{rows}</div>
 </section>
-<section id="work"><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
-<section id="education"><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
+<section id="work"><a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2>Experience</h2></div><div class="timeline">{experience}</div></section>
+<section id="education"><a class="map-back" href="#world">↖ World map</a><div class="section-heading"><h2>Education</h2></div><h3>{e(education["institution"])}</h3>
 <p>{e(education["degree"])} {e(education["field"])} · {e(education["startYear"])}–{e(education["endYear"])}</p></section>
 </main>
 <footer><span>{name}</span><a href="{e(links["linkedin"])}">LinkedIn ↗</a><a href="{e(links["github"])}">GitHub ↗</a></footer>

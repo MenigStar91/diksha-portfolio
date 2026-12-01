@@ -47,3 +47,65 @@ document.querySelectorAll("[data-feature-link]").forEach((link) => {
   });
 });
 if (window.location.hash) openLinkedProject();
+
+const viewport = document.querySelector(".viewport");
+const landmarks = [...document.querySelectorAll("[data-scene]")];
+let cameraTimer;
+
+function enterScene(landmark) {
+  const position = viewport.getBoundingClientRect();
+  const target = landmark.getBoundingClientRect();
+  const x = 100 * (target.left + target.width / 2 - position.left) / position.width;
+  const y = 100 * (target.top + target.height / 2 - position.top) / position.height;
+  viewport.style.setProperty("--focus-x", `${x}%`);
+  viewport.style.setProperty("--focus-y", `${y}%`);
+  viewport.classList.add("is-zooming");
+
+  cameraTimer = window.setTimeout(() => {
+    const destination = document.getElementById(landmark.dataset.scene);
+    history.pushState(null, "", landmark.hash);
+    destination.scrollIntoView({ behavior: "instant" });
+    const heading = destination.querySelector("h2");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    viewport.classList.add("is-resetting");
+    viewport.classList.remove("is-zooming");
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      viewport.classList.remove("is-resetting");
+    }));
+    cameraTimer = undefined;
+  }, 625);
+}
+
+for (const landmark of landmarks) {
+  landmark.addEventListener("click", (event) => {
+    if (!motion.matches || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (cameraTimer === undefined) enterScene(landmark);
+  });
+}
+window.addEventListener("hashchange", () => {
+  if (cameraTimer === undefined) return;
+  window.clearTimeout(cameraTimer);
+  viewport.classList.remove("is-zooming");
+  cameraTimer = undefined;
+});
+
+document.querySelectorAll(".map-back").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!motion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const heading = document.querySelector("#name");
+    const world = document.querySelector("#world");
+    const map = viewport.querySelector(".map-world");
+    history.pushState(null, "", link.hash);
+    world.scrollIntoView({ behavior: "instant" });
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    if (map.animate) {
+      map.animate([{ transform: "scale(2.4)" }, { transform: "scale(1)" }], {
+        duration: 550, easing: "cubic-bezier(.2,.7,.25,1)",
+      });
+    }
+  });
+});
